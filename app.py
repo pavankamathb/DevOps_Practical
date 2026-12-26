@@ -34,12 +34,37 @@ def view_employees():
             print("Department:", employee["department"])
 
 
+# NEW FEATURE
+def search_employee():
+
+    search_id = input("Enter Employee ID to search: ")
+
+    employee_found = False
+
+    for employee in employees:
+
+        if employee["id"] == search_id:
+
+            print("Employee Found!")
+            print("Name:", employee["name"])
+            print("Department:", employee["department"])
+
+            employee_found = True
+
+            break
+
+    if employee_found == False:
+
+        print("Employee not found.")
+
+
 while True:
 
     print("\nEMPLOYEE MANAGEMENT SYSTEM")
     print("1. Add Employee")
     print("2. View Employees")
-    print("3. Exit")
+    print("3. Search Employee")
+    print("4. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -52,6 +77,10 @@ while True:
         view_employees()
 
     elif choice == "3":
+
+        search_employee()
+
+    elif choice == "4":
 
         break
 
